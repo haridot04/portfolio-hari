@@ -77,7 +77,10 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Text is lowercase across the site, as in the Paper designs.
+   Names that must keep their capitals use .keep-case. */
 body {
+  text-transform: lowercase;
   margin: 0;
   background: var(--bg);
   color: var(--text);
@@ -219,4 +222,8 @@ h2 {
 /* <picture> only picks the file (AVIF or WebP); the <img> inside does the layout. */
 picture {
   display: contents;
+}
+
+.keep-case {
+  text-transform: none;
 }

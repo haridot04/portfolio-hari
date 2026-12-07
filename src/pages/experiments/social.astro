@@ -4,6 +4,8 @@ import PageIntro from '../../components/PageIntro.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
 import NextCard from '../../components/NextCard.astro';
 import { experiments, nextExperiment, links } from '../../data/site';
+import aiCharacters from '../../assets/projects/ai-characters-collage.jpg';
+import xProfile from '../../assets/projects/x-profile-thumb.png';
 
 const page = experiments.find((e) => e.slug === 'social')!;
 ---
@@ -14,21 +16,25 @@ const page = experiments.find((e) => e.slug === 'social')!;
   <div class="projects column inset">
     <ProjectRow
       index="01"
-      title="New page"
-      meta="Social page"
-      description="A new page I started from scratch."
+      title="ai characters - storytelling"
+      description="started a new page to experiment my storytelling, combined with ai."
       links={[{ label: 'View page ↗', href: '#' }]}
-      placeholder="screenshot of the page goes here"
+      image={aiCharacters}
+      alt="Six frames from an AI character story: two sisters talking on the phone at night, ending on a card that reads send this to the friend you’re moving out with"
       height={460}
     />
     <ProjectRow
       index="02"
-      title="Growing my own X"
+      title="personal branding (on X)"
       meta="X"
-      description="Writing about growing apps and growing on social media, to build an audience first."
+      description="experimenting on growing personal account on X (started on dec 5th)"
       links={[{ label: 'Follow on X ↗', href: links.x, external: true }]}
-      placeholder="X profile or best posts go here"
+      href={links.x}
+      external
+      image={xProfile}
+      alt="Hari’s X profile, @wtfhari: growth/marketing, previously at Oracle"
       height={460}
+      keepCase
     />
   </div>
 

@@ -9,17 +9,20 @@ import portrait from '../assets/projects/portrait.jpg';
 const jobs = [
   {
     company: 'Gistr',
-    time: '3 months',
+    time: "march 26' - may 26'",
+    role: 'growth/marketing',
     text: 'Gistr is a learning and research tools with users from more than 60 countries. I helped the team with growth and marketing for the product. The user growth went 2x at my time.',
   },
   {
     company: 'Oracle FSS',
-    time: '3 years and 5 months',
+    time: "july 22 - dec 25'",
+    role: 'consultant',
     text: 'I was part of Oracle’s Consulting team helping large enterprises building their financial products. I worked with some of the large telecommunications such as AT&T and TMobile.',
   },
   {
     company: 'Atomberg Technologies',
     time: '3 months',
+    role: 'graphic designer',
     text: 'Interned as Graphic Designer for their retail partners and sales team.',
   },
 ];
@@ -28,7 +31,7 @@ const jobs = [
 <Base title="Hari">
   <section slot="header" class="hero" aria-label="Intro">
     <div class="hero-text">
-      <h1 class="hello">hi there,<br />i’m <span class="name">Hari.</span></h1>
+      <h1 class="hello keep-case">hi there,<br />i’m <span class="name">Hari.</span></h1>
       <p class="welcome">welcome to my space on the internet</p>
     </div>
     <Picture
@@ -61,9 +64,10 @@ const jobs = [
         jobs.map((job) => (
           <li class="job">
             <div class="job-head">
-              <h3 class="job-name">{job.company}</h3>
+              <h3 class="job-name keep-case">{job.company}</h3>
               <span class="job-time">{job.time}</span>
             </div>
+            <p class="body-lg job-role">{job.role}</p>
             <p class="body-lg">{job.text}</p>
           </li>
         ))
@@ -236,6 +240,11 @@ const jobs = [
     line-height: 26px;
     font-weight: 700;
     letter-spacing: -0.02em;
+  }
+
+  .job-role {
+    color: #999999;
+    font-weight: 700;
   }
 
   .job-time {
@@ -449,7 +458,12 @@ const jobs = [
       font-size: 18px;
       line-height: 24px;
     }
-    .job-time {
+    .job-role {
+    color: #999999;
+    font-weight: 700;
+  }
+
+  .job-time {
       font-size: 14px;
       line-height: 20px;
       text-align: left;

@@ -5,6 +5,7 @@ import ProjectRow from '../../../components/ProjectRow.astro';
 import NextCard from '../../../components/NextCard.astro';
 import { experiments, nextExperiment, url } from '../../../data/site';
 import aiAvatar from '../../../assets/projects/ai-avatar.jpg';
+import collage from '../../../assets/projects/creatives-collage.jpg';
 
 const page = experiments.find((e) => e.slug === 'creatives')!;
 const gallery = url('/experiments/creatives/design-video-ai');
@@ -18,17 +19,16 @@ const avatarVideo = 'https://youtu.be/XVUPj55aumM';
     <ProjectRow
       index="01"
       title="Creatives (Design and AI)"
-      meta="Creatives"
       description="Short videos I made with AI video models."
       links={[{ label: 'Watch ↗', href: gallery }]}
       href={gallery}
-      placeholder="video goes here"
+      image={collage}
+      alt="A collage of six pieces from the gallery: posters, a stamp portrait and the internet cltr wordmark"
       height={460}
     />
     <ProjectRow
       index="02"
       title="AI Avatar"
-      meta="AI avatar"
       description="An AI avatar I made for a tech founder’s YouTube video about Kerala."
       links={[{ label: 'Watch on YouTube ↗', href: avatarVideo, external: true }]}
       href={avatarVideo}
