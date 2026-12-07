@@ -12,6 +12,7 @@ const SCENES = {
   eye: { load: () => import('./scenes/eye.js'), still: 1.0, contrast: 1.1 },
   phone: { load: () => import('./scenes/phone.js'), still: 4.47, contrast: 1.1 },
   dots: { load: () => import('./scenes/dots.js'), still: 0.65, contrast: 1.1 },
+  compass: { load: () => import('./scenes/compass.js'), still: 1.2, contrast: 1.1 },
 };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

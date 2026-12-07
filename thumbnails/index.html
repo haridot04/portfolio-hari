@@ -28,6 +28,7 @@
     import * as eye from './scenes/eye.js';
     import * as phone from './scenes/phone.js';
     import * as dots from './scenes/dots.js';
+    import * as compass from './scenes/compass.js';
 
     const W = 690, H = 576; // 2x of the 345x288 card
     const CARDS = [
@@ -35,6 +36,7 @@
       { name: 'ai-creatives', label: 'AI creatives', mod: eye, still: 1.0, contrast: 1.1 },
       { name: 'social', label: 'Social media experiments', mod: phone, still: 4.47, contrast: 1.1 },
       { name: 'coming-soon', label: 'Coming soon', mod: dots, still: 0.65, contrast: 1.1 },
+      { name: 'not-found', label: '404: page not found', mod: compass, still: 1.2, contrast: 1.1 },
     ];
 
     const params = new URLSearchParams(location.search);
