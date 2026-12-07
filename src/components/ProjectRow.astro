@@ -1,0 +1,199 @@
+---
+// One project on an experiment page: a picture (or a grey placeholder), then the text.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  index: string;
+  title: string;
+  meta: string;
+  description: string;
+  links: { label: string; href: string; external?: boolean }[];
+  /** Where the picture links to, if anywhere. */
+  href?: string;
+  external?: boolean;
+  image?: ImageMetadata;
+  alt?: string;
+  /** Picture height at the 820px desktop width; keeps the Paper proportions. */
+  height: number;
+  placeholder?: string;
+  play?: boolean;
+}
+
+const { index, title, meta, description, links, href, external, image, alt = '', height, placeholder, play } =
+  Astro.props;
+const Media = href ? 'a' : 'div';
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<article class="project">
+  <Media
+    class:list={['media', { 'is-placeholder': !image, 'is-link': !!href }]}
+    href={href}
+    style={`aspect-ratio: 820 / ${height}`}
+    aria-label={href ? title : undefined}
+    {...href ? ext : {}}
+  >
+    {image && (
+      <Picture
+        src={image}
+        alt={alt}
+        formats={['avif']} fallbackFormat="webp"
+        widths={[480, 720, 1080, 1440]}
+        sizes="(max-width: 760px) calc(100vw - 32px), 720px"
+      />
+    )}
+    {!image && <span class="placeholder">{placeholder}</span>}
+    {
+      play && (
+        <span class="play" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24">
+            <path fill="#F3F3F3" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" />
+          </svg>
+        </span>
+      )
+    }
+  </Media>
+  <div class="text">
+    <div class="head">
+      <h2 class="name"><span class="index">{index}</span>{title}</h2>
+      <span class="meta">{meta}</span>
+    </div>
+    <p class="body-lg">{description}</p>
+    <ul class="links">
+      {
+        links.map((l) => (
+          <li>
+            <a class="link" href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</article>
+
+<style>
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .media.is-link:hover img {
+    transform: scale(1.02);
+  }
+
+  .placeholder {
+    color: var(--dim);
+    font-size: var(--text-sm);
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+
+  .play {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.72);
+    transition: transform 0.25s ease;
+  }
+
+  .media.is-link:hover .play {
+    transform: scale(1.06);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .name {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: var(--text-xl);
+    line-height: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .index {
+    color: var(--dim);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .meta {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .links {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding: 6px 0 0;
+    list-style: none;
+  }
+
+  @media (max-width: 720px) {
+    .project {
+      gap: 16px;
+    }
+    .media {
+      border-radius: 16px;
+    }
+    .play {
+      width: 52px;
+      height: 52px;
+    }
+    .name {
+      gap: 8px;
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .index {
+      font-size: 14px;
+    }
+    .meta {
+      font-size: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,502 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Dither from '../components/Dither.astro';
+import Icon from '../components/Icons.astro';
+import { experiments, writings, links } from '../data/site';
+import portrait from '../assets/projects/portrait.jpg';
+
+const jobs = [
+  {
+    company: 'Gistr',
+    time: '3 months',
+    text: 'Gistr is a learning and research tools with users from more than 60 countries. I helped the team with growth and marketing for the product. The user growth went 2x at my time.',
+  },
+  {
+    company: 'Oracle FSS',
+    time: '3 years and 5 months',
+    text: 'I was part of Oracle’s Consulting team helping large enterprises building their financial products. I worked with some of the large telecommunications such as AT&T and TMobile.',
+  },
+  {
+    company: 'Atomberg Technologies',
+    time: '3 months',
+    text: 'Interned as Graphic Designer for their retail partners and sales team.',
+  },
+];
+---
+
+<Base title="Hari">
+  <section slot="header" class="hero" aria-label="Intro">
+    <div class="hero-text">
+      <h1 class="hello">hi there,<br />i’m <span class="name">Hari.</span></h1>
+      <p class="welcome">welcome to my space on the internet</p>
+    </div>
+    <Picture
+      class="portrait"
+      src={portrait}
+      alt="Hari, smiling with his eyes closed, chin resting on his hand"
+      formats={['avif']} fallbackFormat="webp"
+      widths={[220, 440, 660, 960]}
+      sizes="(max-width: 720px) calc(100vw - 64px), 220px"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+
+  <section id="about" class="about column inset">
+    <div class="tagline">
+      <Icon name="sparkle" />
+      <p>I like being part of creative things built on the Internet.</p>
+    </div>
+    <p class="body-lg">
+      I quit my corporate career to experiment and build my own things. In the time I felt my interest in
+      growth and marketing kept and I went to back to creating things which I did in my early 20s.
+    </p>
+  </section>
+
+  <section class="experience column inset" aria-labelledby="experience-heading">
+    <h2 id="experience-heading" class="serif-heading">Previous Experience</h2>
+    <ul class="jobs">
+      {
+        jobs.map((job) => (
+          <li class="job">
+            <div class="job-head">
+              <h3 class="job-name">{job.company}</h3>
+              <span class="job-time">{job.time}</span>
+            </div>
+            <p class="body-lg">{job.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="experiments" class="experiments column" aria-labelledby="experiments-heading">
+    <div class="experiments-title">
+      <Icon name="magic" />
+      <h2 id="experiments-heading" class="serif-heading">Experiments</h2>
+    </div>
+    <ul class="grid">
+      {
+        experiments.map((e) => (
+          <li>
+            <a class="card" href={e.href}>
+              <div class="thumb">
+                <Dither scene={e.scene} label={`${e.title} animation`} />
+              </div>
+              <div class="card-text">
+                <h3 class="card-title">{e.title}</h3>
+                <p class="card-desc">{e.description}</p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <div class="card is-soon" aria-disabled="true">
+          <div class="thumb">
+            <Dither scene="dots" label="Three dots loading" />
+          </div>
+          <div class="card-text">
+            <h3 class="card-title">Coming soon</h3>
+            <p class="card-desc">Something new is on the way.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <a class="link read-all" href="/experiments/tools">read all</a>
+  </section>
+
+  <section id="writings" class="writings column inset" aria-labelledby="writings-heading">
+    <div class="writings-title">
+      <h2 id="writings-heading" class="serif-heading">Writings</h2>
+      <p class="muted">From Sketch Pencil, my Substack on tech, design and global policy.</p>
+    </div>
+    <ul class="posts">
+      {
+        writings.map((post) => (
+          <li>
+            <a class="post" href={post.href} target="_blank" rel="noopener">
+              <span class="post-head">
+                <span class="post-title">{post.title}</span>
+                <span class="post-date">{post.date}</span>
+              </span>
+              <span class="post-summary">{post.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="link read-all-writing" href={links.substack} target="_blank" rel="noopener">read all</a>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 28px 28px 56px;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hello {
+    font-size: var(--text-3xl);
+    line-height: 40px;
+    letter-spacing: -0.03em;
+  }
+
+  .name {
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .welcome {
+    color: var(--ghost);
+    font-size: var(--text-md);
+    line-height: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .portrait {
+    flex-shrink: 0;
+    width: 220px;
+    height: 200px;
+    object-fit: cover;
+    object-position: 50% 14%;
+    border-radius: var(--radius-md);
+  }
+
+  /* About */
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .tagline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    color: var(--text-soft);
+    font-size: var(--text-lg);
+    line-height: 28px;
+    letter-spacing: -0.015em;
+    text-align: center;
+  }
+
+  .tagline :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Experience */
+  .experience {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .jobs {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .job {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .job-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .job-name {
+    font-size: var(--text-xl);
+    line-height: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .job-time {
+    flex-shrink: 0;
+    color: var(--faint);
+    font-size: var(--text-md);
+    line-height: 22px;
+    text-align: right;
+  }
+
+  /* Experiments */
+  .experiments {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    padding: 36px 40px 44px;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+  }
+
+  .experiments-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .experiments-title :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  .experiments-title h2 {
+    color: #fff;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .thumb {
+    aspect-ratio: 345 / 288;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface-deep);
+    transition: transform 0.35s ease;
+  }
+
+  a.card:hover .thumb {
+    transform: scale(0.98);
+  }
+
+  .card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .card-title {
+    font-size: var(--text-lg);
+    line-height: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .card-desc {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 21px;
+    letter-spacing: -0.005em;
+  }
+
+  .is-soon .thumb {
+    opacity: 0.6;
+  }
+  .is-soon .card-title {
+    color: var(--muted);
+  }
+  .is-soon .card-desc {
+    color: var(--dim);
+  }
+
+  .read-all {
+    color: #fff;
+    font-size: var(--text-md);
+  }
+
+  /* Writings */
+  .writings {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .writings-title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .posts {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .post-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .post-title {
+    font-size: var(--text-lg);
+    line-height: 26px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    transition: opacity 0.2s ease;
+  }
+
+  .post:hover .post-title {
+    opacity: 0.6;
+  }
+
+  .post-date {
+    flex-shrink: 0;
+    width: 90px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-align: right;
+  }
+
+  .post-summary {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: var(--text-md);
+  }
+
+  .read-all-writing {
+    color: var(--muted);
+    font-size: var(--text-md);
+  }
+
+  /* Phone */
+  @media (max-width: 720px) {
+    .hero {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 24px;
+      padding: 14px 14px 28px;
+      border-radius: 30px;
+    }
+    .hero-text {
+      gap: 12px;
+      padding-inline: 14px;
+    }
+    .hello {
+      font-size: 28px;
+      line-height: 36px;
+    }
+    .welcome {
+      font-size: 15px;
+    }
+    .portrait {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.1;
+      border-radius: 20px;
+    }
+    .about {
+      gap: 36px;
+    }
+    .tagline {
+      gap: 18px;
+      font-size: 17px;
+      line-height: 25px;
+    }
+    .jobs {
+      gap: 28px;
+    }
+    .job {
+      gap: 8px;
+    }
+    .job-head {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .job-name {
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .job-time {
+      font-size: 14px;
+      line-height: 20px;
+      text-align: left;
+      color: var(--dim);
+    }
+    .experiments {
+      gap: 40px;
+      padding: 32px 14px 36px;
+      border-radius: 30px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .thumb {
+      border-radius: 26px;
+    }
+    .card-title {
+      font-size: 17px;
+    }
+    .card-desc {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .read-all,
+    .read-all-writing {
+      font-size: 15px;
+    }
+    .post-head {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .post-title {
+      font-size: 17px;
+      line-height: 24px;
+    }
+    .post-date {
+      order: 2;
+      width: auto;
+      text-align: left;
+      font-size: 14px;
+    }
+    .post-summary {
+      font-size: 15px;
+      line-height: 22px;
+    }
+  }
+</style>

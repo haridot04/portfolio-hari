@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.vercel/
+
+# Copies of images pulled out for the Paper designs; the site uses src/assets.
+/assets/

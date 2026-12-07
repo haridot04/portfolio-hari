@@ -1,0 +1,57 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import ProjectRow from '../../../components/ProjectRow.astro';
+import NextCard from '../../../components/NextCard.astro';
+import { experiments, nextExperiment } from '../../../data/site';
+import aiAvatar from '../../../assets/projects/ai-avatar.jpg';
+
+const page = experiments.find((e) => e.slug === 'creatives')!;
+const gallery = '/experiments/creatives/design-video-ai';
+const avatarVideo = 'https://youtu.be/XVUPj55aumM';
+---
+
+<Base title={`${page.pageTitle} · Hari`} description={page.pageDescription}>
+  <PageIntro slot="header" title={page.pageTitle} description={page.pageDescription} scene={page.scene} />
+
+  <div class="projects column inset">
+    <ProjectRow
+      index="01"
+      title="Creatives (Design and AI)"
+      meta="Creatives"
+      description="Short videos I made with AI video models."
+      links={[{ label: 'Watch ↗', href: gallery }]}
+      href={gallery}
+      placeholder="video goes here"
+      height={460}
+    />
+    <ProjectRow
+      index="02"
+      title="AI Avatar"
+      meta="AI avatar"
+      description="An AI avatar I made for a tech founder’s YouTube video about Kerala."
+      links={[{ label: 'Watch on YouTube ↗', href: avatarVideo, external: true }]}
+      href={avatarVideo}
+      external
+      image={aiAvatar}
+      alt="Thumbnail for The Kerala Story 2025: a man holding a map of Kerala"
+      height={461}
+      play
+    />
+  </div>
+
+  <NextCard next={nextExperiment(page.slug)} />
+</Base>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  @media (max-width: 720px) {
+    .projects {
+      gap: 48px;
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import NextCard from '../../components/NextCard.astro';
+import { experiments, nextExperiment } from '../../data/site';
+import batteryAlert from '../../assets/projects/battery-alert.png';
+import comma from '../../assets/projects/comma.jpg';
+
+const page = experiments.find((e) => e.slug === 'tools')!;
+---
+
+<Base title={`${page.pageTitle} · Hari`} description={page.pageDescription}>
+  <PageIntro slot="header" title={page.pageTitle} description={page.pageDescription} scene={page.scene} />
+
+  <div class="projects column inset">
+    <ProjectRow
+      index="01"
+      title="Battery Alert"
+      meta="mac app"
+      description="When your battery drops to a level you choose, a pixel bat flies into the corner of your screen and stays until you plug in."
+      links={[{ label: 'GitHub ↗', href: 'https://github.com/haridot04/battery-alert', external: true }]}
+      image={batteryAlert}
+      alt="Battery Alert on a Mac screen: a big 20% readout and a pixel bat asking for a charge"
+      height={315}
+    />
+    <ProjectRow
+      index="02"
+      title="comma"
+      meta="mac app"
+      description="Fixes your writing in any Mac app. Select some text, press ⌃G, and the corrected version appears next to your pointer. ⌃⇧G rewrites it to read more clearly."
+      links={[{ label: 'GitHub ↗', href: 'https://github.com/haridot04/comma', external: true }]}
+      image={comma}
+      alt="comma correcting a sentence in a Mail draft, with the fix shown next to the pointer"
+      height={492}
+    />
+  </div>
+
+  <NextCard next={nextExperiment(page.slug)} />
+</Base>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  @media (max-width: 720px) {
+    .projects {
+      gap: 48px;
+    }
+  }
+</style>

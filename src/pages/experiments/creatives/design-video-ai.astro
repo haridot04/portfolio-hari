@@ -1,0 +1,336 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Carousel from '../../../components/Carousel.astro';
+import NextCard from '../../../components/NextCard.astro';
+import { nextExperiment } from '../../../data/site';
+import aiAvatar from '../../../assets/projects/ai-avatar.jpg';
+
+// Work: in the order the columns are filled (top to bottom, then the next column).
+const work = import.meta.glob<{ default: ImageMetadata }>('../../../assets/work/*', { eager: true });
+const photo = import.meta.glob<{ default: ImageMetadata }>('../../../assets/photography/*', { eager: true });
+const w = (name: string) => work[`../../../assets/work/${name}`].default;
+const p = (name: string) => photo[`../../../assets/photography/${name}`].default;
+
+type Tile =
+  | { kind: 'image'; src: ImageMetadata; alt: string }
+  | { kind: 'video'; name: string; width: number; height: number; label: string }
+  | { kind: 'youtube'; id: string; label: string }
+  | { kind: 'carousel'; slides: ImageMetadata[]; label: string };
+
+const tiles: Tile[] = [
+  // Column 1
+  { kind: 'image', src: w('1AnnapurnaBaseCamp.jpg'), alt: 'Annapurna Base Camp poster' },
+  { kind: 'image', src: w('2dp-hrkrsn.png'), alt: 'Portrait of Hari inside a postage stamp, with sunflowers' },
+  { kind: 'video', name: 'kulam', width: 720, height: 402, label: 'A man standing at the edge of a pond' },
+  { kind: 'carousel', slides: ['1', '2', '3', '4', '5', '6'].map((n) => w(`research${n}.png`)), label: 'Researchers who read daily' },
+  // Column 2
+  { kind: 'image', src: w('6.jpg'), alt: 'Poster: what do you want?' },
+  { kind: 'image', src: w('4internet-cltr.png'), alt: 'internet cltr wordmark' },
+  { kind: 'youtube', id: 'XVUPj55aumM', label: 'The Kerala Story 2025, AI avatar video' },
+  { kind: 'carousel', slides: ['1', '2', '3', '4', '5', '6'].map((n) => w(`taste${n}.png`)), label: '5 websites to develop better taste' },
+  // Column 3
+  { kind: 'video', name: 'output-final', width: 720, height: 1280, label: 'Vertical video edit' },
+  { kind: 'image', src: w('5quotes1.png'), alt: 'Poster: no quotes can help you. do your shit.' },
+  { kind: 'image', src: w('3Trekking.jpg'), alt: 'Annapurna base camp trek route poster' },
+  // Column 4
+  { kind: 'image', src: w('7.jpg'), alt: 'Poster: things I keep on my shelf and have zero uses' },
+  { kind: 'image', src: w('year.jpg'), alt: 'Poster: 2025, 2026, 2027' },
+  { kind: 'carousel', slides: ['1', '2', '3'].map((n) => w(`dan${n}.jpg`)), label: 'How to fix your entire life in 1 day' },
+  { kind: 'video', name: 'fleefood', width: 720, height: 306, label: 'Street food being cooked' },
+];
+
+const photos = ['3', '9', '22', '5', '19', '23', '6', '20', '24'].map((n) => p(`photo-${n}.jpg`));
+// How wide a tile really is at each screen size (4, 3 or 2 columns, minus padding and gaps),
+// so phones get small files and big screens get sharp ones.
+const tileSizes =
+  '(min-width: 1101px) calc((100vw - 84px) / 4), (min-width: 641px) calc((100vw - 72px) / 3), calc((100vw - 32px) / 2)';
+const tileWidths = [320, 480, 720, 960, 1280];
+const photoSizes =
+  '(min-width: 901px) calc((100vw - 72px) / 3), (min-width: 641px) calc((100vw - 60px) / 2), (min-width: 521px) calc((100vw - 32px) / 2), calc(100vw - 24px)';
+const photoWidths = [400, 640, 960, 1280, 1600];
+const formats = ['avif'] as const;
+---
+
+<Base title="Design/Video/AI · Hari" description="Design work, and things I made with AI.">
+  <section class="title">
+    <a class="link back" href="/">← back home</a>
+    <h1>Design/Video/AI</h1>
+    <p class="muted">Design work, and things I made with AI.</p>
+  </section>
+
+  <section class="gallery work" aria-label="Work">
+    {
+      tiles.map((t) => (
+        <div class="tile">
+          {t.kind === 'image' && <Picture src={t.src} alt={t.alt} formats={formats} fallbackFormat="webp" widths={tileWidths} sizes={tileSizes} />}
+          {t.kind === 'video' && (
+            <video
+              data-autoplay
+              data-small={`/videos/${t.name}-480.mp4`}
+              data-large={`/videos/${t.name}.mp4`}
+              poster={`/videos/${t.name}-still.webp`}
+              width={t.width}
+              height={t.height}
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label={t.label}
+            />
+          )}
+          {t.kind === 'youtube' && (
+            <a class="youtube" href={`https://youtu.be/${t.id}`} target="_blank" rel="noopener" aria-label={`${t.label} (YouTube)`}>
+              <Picture src={aiAvatar} alt="" formats={formats} fallbackFormat="webp" widths={tileWidths} sizes={tileSizes} />
+              <span class="play" aria-hidden="true">
+                <svg width="13" height="16" viewBox="0 0 16 20">
+                  <path d="M0 0L16 10L0 20Z" fill="#F3F3F3" />
+                </svg>
+              </span>
+            </a>
+          )}
+          {t.kind === 'carousel' && <Carousel slides={t.slides} label={t.label} sizes={tileSizes} widths={tileWidths} />}
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="photography" aria-labelledby="photography-heading">
+    <div class="photo-heading">
+      <h2 id="photography-heading">Photography</h2>
+    </div>
+    <div class="gallery photos">
+      {
+        photos.map((src, i) => (
+          <div class="tile">
+            <Picture src={src} alt={`Photograph ${i + 1}`} formats={formats} fallbackFormat="webp" widths={photoWidths} sizes={photoSizes} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <NextCard next={nextExperiment('creatives')} />
+</Base>
+
+<script>
+  // Videos load and play only while they are on screen, so a phone never downloads
+  // all of them at once. With reduced motion or data saver on, they stay on the still
+  // frame until tapped.
+  // Phones get the 480px file, bigger screens the 720px one. The file is picked once,
+  // the first time a video is needed.
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  const small = window.matchMedia('(max-width: 640px)').matches;
+  const wanted = new WeakSet<HTMLVideoElement>();
+
+  const play = (v: HTMLVideoElement) => {
+    wanted.add(v);
+    if (!v.getAttribute('src')) v.src = (small ? v.dataset.small : v.dataset.large)!;
+    v.play().catch(() => {});
+  };
+  const pause = (v: HTMLVideoElement) => {
+    wanted.delete(v);
+    v.pause();
+  };
+
+  videos.forEach((v) => {
+    // If a play was cut short while the file was still loading, try again once it can play.
+    v.addEventListener('canplay', () => {
+      if (wanted.has(v) && v.paused) v.play().catch(() => {});
+    });
+  });
+
+  if (reduceMotion || saveData) {
+    videos.forEach((v) => {
+      v.style.cursor = 'pointer';
+      v.addEventListener('click', () => (v.paused ? play(v) : pause(v)));
+    });
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) play(target as HTMLVideoElement);
+          else pause(target as HTMLVideoElement);
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+    videos.forEach((v) => io.observe(v));
+  }
+</script>
+
+<style>
+  .title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 24px 24px 8px;
+    text-align: center;
+  }
+
+  .back {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: var(--text-display);
+    line-height: 68px;
+    letter-spacing: -0.03em;
+  }
+
+  .title p {
+    line-height: 24px;
+  }
+
+  /* Masonry: the browser fills columns top to bottom and balances their heights. */
+  .gallery {
+    width: 100%;
+    padding: 0 24px;
+    column-gap: 12px;
+  }
+
+  .work {
+    column-count: 4;
+  }
+
+  .photos {
+    column-count: 3;
+  }
+
+  .tile {
+    position: relative;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: var(--surface);
+    break-inside: avoid;
+  }
+
+  /* A hairline edge, so dark work still reads on the dark page. */
+  .work .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(243, 243, 243, 0.1);
+    pointer-events: none;
+  }
+
+  .tile :global(img),
+  .tile video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .youtube {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .youtube :global(img) {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .play {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding-left: 4px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.55);
+    transition: transform 0.25s ease;
+  }
+
+  .youtube:hover .play {
+    transform: scale(1.08);
+  }
+
+  .photography {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    width: 100%;
+  }
+
+  .photo-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin: 0 24px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(243, 243, 243, 0.12);
+  }
+
+  .photo-heading h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.025em;
+  }
+
+  @media (max-width: 1100px) {
+    .work {
+      column-count: 3;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .photos {
+      column-count: 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .title {
+      padding: 16px 16px 0;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 46px;
+    }
+    .gallery {
+      padding: 0 12px;
+      column-gap: 8px;
+    }
+    .tile {
+      margin-bottom: 8px;
+    }
+    .work {
+      column-count: 2;
+    }
+    .photography {
+      gap: 32px;
+    }
+    .photo-heading {
+      margin: 0 12px;
+      padding-top: 40px;
+    }
+    .photo-heading h2 {
+      font-size: 24px;
+      line-height: 30px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .photos {
+      column-count: 1;
+    }
+  }
+</style>

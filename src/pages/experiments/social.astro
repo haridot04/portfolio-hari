@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import NextCard from '../../components/NextCard.astro';
+import { experiments, nextExperiment, links } from '../../data/site';
+
+const page = experiments.find((e) => e.slug === 'social')!;
+---
+
+<Base title={`${page.pageTitle} · Hari`} description={page.pageDescription}>
+  <PageIntro slot="header" title={page.pageTitle} description={page.pageDescription} scene={page.scene} />
+
+  <div class="projects column inset">
+    <ProjectRow
+      index="01"
+      title="New page"
+      meta="Social page"
+      description="A new page I started from scratch."
+      links={[{ label: 'View page ↗', href: '#' }]}
+      placeholder="screenshot of the page goes here"
+      height={460}
+    />
+    <ProjectRow
+      index="02"
+      title="Growing my own X"
+      meta="X"
+      description="Writing about growing apps and growing on social media, to build an audience first."
+      links={[{ label: 'Follow on X ↗', href: links.x, external: true }]}
+      placeholder="X profile or best posts go here"
+      height={460}
+    />
+  </div>
+
+  <NextCard next={nextExperiment(page.slug)} />
+</Base>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+  @media (max-width: 720px) {
+    .projects {
+      gap: 48px;
+    }
+  }
+</style>

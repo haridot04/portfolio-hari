@@ -1,0 +1,80 @@
+---
+import { links } from '../data/site';
+---
+
+<footer class="footer column inset">
+  <div class="sign-off">
+    <h2 class="serif-heading">Thanks for stopping by.</h2>
+    <p class="muted">Always happy to talk about growth, products and creative things on the internet.</p>
+  </div>
+  <div class="meta">
+    <div class="row">
+      <ul class="links">
+        <li><a class="link" href={links.email}>Email ↗</a></li>
+        <li><a class="link" href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a class="link" href={links.substack} target="_blank" rel="noopener">Substack ↗</a></li>
+        <li><a class="link" href={links.x} target="_blank" rel="noopener">X ↗</a></li>
+      </ul>
+      <a class="link muted" href="#top">back to top ↑</a>
+    </div>
+    <p class="copyright">© 2026 Harikrishnan R U</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .sign-off {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sign-off p {
+    max-width: 620px;
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .copyright {
+    color: var(--dim);
+    font-size: var(--text-xs);
+    line-height: 20px;
+  }
+
+  @media (max-width: 720px) {
+    .row {
+      flex-direction: column;
+      gap: 20px;
+    }
+    .links {
+      gap: 12px 24px;
+    }
+  }
+</style>

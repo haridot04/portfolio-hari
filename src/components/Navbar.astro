@@ -1,0 +1,84 @@
+---
+import { links } from '../data/site';
+---
+
+<nav class="navbar" aria-label="Main">
+  <ul class="pill">
+    <li><a class="link" href="/#about">about</a></li>
+    <li><a class="link" href="/#experiments">experiments</a></li>
+    <li><a class="link" href="/#writings">writings</a></li>
+    <li><a class="link" href={links.resume}>resume</a></li>
+  </ul>
+  <div class="icons">
+    <a class="link" href={links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 22 22" width="18" height="18" aria-hidden="true">
+        <path
+          fill="#fff"
+          fill-rule="evenodd"
+          d="M0 0v22h22V0H0Zm6.843 18.277H3.579V8.457h3.264v9.82ZM5.211 7.117h-.022c-1.095 0-1.804-.755-1.804-1.698 0-.963.73-1.696 1.847-1.696 1.118 0 1.804.733 1.826 1.696 0 .943-.708 1.698-1.847 1.698Zm13.404 11.16H15.35v-5.254c0-1.319-.471-2.22-1.653-2.22-.902 0-1.439.606-1.675 1.194-.086.21-.108.501-.108.796v5.484H8.648s.044-8.899 0-9.82h3.266v1.392c.434-.668 1.208-1.622 2.942-1.622 2.149 0 3.759 1.403 3.759 4.419v5.631Z"
+        ></path>
+      </svg>
+    </a>
+    <a class="link" href={links.x} target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+        <path
+          fill="#fff"
+          d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+        ></path>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    height: 56px;
+    margin: 0;
+    padding: 0 36px;
+    list-style: none;
+    background: var(--surface-deep);
+    border-radius: 28px;
+    font-size: var(--text-xs);
+    line-height: 20px;
+    letter-spacing: 0;
+  }
+
+  .icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 24px;
+  }
+
+  @media (max-width: 720px) {
+    .pill {
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+      height: 48px;
+      padding: 0 20px;
+      font-size: 13px;
+    }
+    .icons {
+      padding: 0 4px 0 16px;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .pill {
+      padding: 0 14px;
+      font-size: 12.5px;
+    }
+  }
+</style>

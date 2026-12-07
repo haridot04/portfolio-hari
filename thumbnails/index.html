@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Experiment thumbnails</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    body { margin: 0; background: #111111; color: #F3F3F3; font-family: "Satoshi", system-ui, sans-serif; }
+    main { display: flex; flex-wrap: wrap; gap: 56px; width: 746px; margin: 64px auto; }
+    figure { margin: 0; width: 345px; display: flex; flex-direction: column; gap: 16px; }
+    canvas { width: 345px; height: 288px; border-radius: 42px; display: block; }
+    figcaption { font-size: 18px; letter-spacing: -0.02em; padding: 0 8px; }
+  </style>
+</head>
+<body>
+  <main id="grid"></main>
+  <script type="module">
+    import { createDither } from './dither.js';
+    import * as keyboard from './scenes/keyboard.js';
+    import * as eye from './scenes/eye.js';
+    import * as phone from './scenes/phone.js';
+    import * as dots from './scenes/dots.js';
+
+    const W = 690, H = 576; // 2x of the 345x288 card
+    const CARDS = [
+      { name: 'tools', label: 'Tools I built', mod: keyboard, still: 9.5, contrast: 1.15 },
+      { name: 'ai-creatives', label: 'AI creatives', mod: eye, still: 1.0, contrast: 1.1 },
+      { name: 'social', label: 'Social media experiments', mod: phone, still: 4.47, contrast: 1.1 },
+      { name: 'coming-soon', label: 'Coming soon', mod: dots, still: 0.65, contrast: 1.1 },
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const frozen = params.has('still');
+    const grid = document.getElementById('grid');
+
+    const items = CARDS.map((c) => {
+      const fig = document.createElement('figure');
+      const out = document.createElement('canvas');
+      out.width = W;
+      out.height = H;
+      const cap = document.createElement('figcaption');
+      cap.textContent = c.label;
+      fig.append(out, cap);
+      grid.append(fig);
+      const scene = c.mod.create(W, H);
+      const dither = createDither(out, { cell: 5, contrast: c.contrast });
+      return { ...c, out, scene, dither };
+    });
+
+    function renderAt(item, t) {
+      item.scene.draw(t);
+      item.dither(item.scene.canvas);
+    }
+
+    if (frozen) {
+      items.forEach((it) => renderAt(it, it.still));
+    } else {
+      const start = performance.now();
+      (function loop(now) {
+        const t = (now - start) / 1000;
+        items.forEach((it) => renderAt(it, t));
+        requestAnimationFrame(loop);
+      })(start);
+    }
+
+    // Save one frame of a card as a PNG next to this page (frames/<name>.png).
+    window.capture = async (name, t) => {
+      const it = items.find((i) => i.name === name);
+      renderAt(it, t ?? it.still);
+      const blob = await new Promise((r) => it.out.toBlob(r, 'image/png'));
+      const res = await fetch(`/save/${name}.png`, { method: 'POST', body: blob });
+      return res.status;
+    };
+    window.ready = true;
+  </script>
+</body>
+</html>

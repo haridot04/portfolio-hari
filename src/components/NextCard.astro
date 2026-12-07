@@ -1,0 +1,90 @@
+---
+// The "Next experiment" card at the end of each experiment page.
+import Dither from './Dither.astro';
+import type { Experiment } from '../data/site';
+
+interface Props {
+  next: Experiment;
+}
+const { next } = Astro.props;
+---
+
+<a class="next column" href={next.href}>
+  <span class="text">
+    <span class="label">Next experiment</span>
+    <span class="title">{next.nextLabel} <span class="arrow">→</span></span>
+  </span>
+  <span class="thumb">
+    <Dither scene={next.scene} label={`${next.title} animation`} />
+  </span>
+</a>
+
+<style>
+  .next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 22px 22px 48px;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .label {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  .title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.025em;
+  }
+
+  .arrow {
+    display: inline-block;
+    font-family: var(--sans);
+    font-weight: 500;
+    transition: transform 0.25s ease;
+  }
+
+  .next:hover .arrow {
+    transform: translateX(6px);
+  }
+
+  .thumb {
+    flex-shrink: 0;
+    width: 132px;
+    height: 110px;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 720px) {
+    .next {
+      padding: 16px 16px 16px 24px;
+      border-radius: 26px;
+    }
+    .title {
+      font-size: 22px;
+      line-height: 28px;
+    }
+    .label {
+      font-size: 13px;
+    }
+    .thumb {
+      width: 84px;
+      height: 70px;
+      border-radius: 14px;
+    }
+  }
+</style>
