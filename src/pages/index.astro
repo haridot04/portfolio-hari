@@ -36,8 +36,8 @@ const jobs = [
       src={portrait}
       alt="Hari, smiling with his eyes closed, chin resting on his hand"
       formats={['avif']} fallbackFormat="webp"
-      widths={[220, 440, 660, 960]}
-      sizes="(max-width: 720px) calc(100vw - 64px), 220px"
+      widths={[220, 440, 660]}
+      sizes="(max-width: 1024px) 140px, 220px"
       loading="eager"
       fetchpriority="high"
     />
@@ -404,30 +404,28 @@ const jobs = [
   }
 
   /* Phone */
-  @media (max-width: 720px) {
+  @media (max-width: 1024px) {
+    /* Same arrangement as desktop: greeting on the left, a smaller photo on the right. */
     .hero {
-      flex-direction: column-reverse;
-      align-items: stretch;
-      gap: 24px;
-      padding: 14px 14px 28px;
+      gap: 16px;
+      padding: 14px 14px 14px 22px;
       border-radius: 30px;
     }
     .hero-text {
-      gap: 12px;
-      padding-inline: 14px;
+      gap: 10px;
     }
     .hello {
-      font-size: 28px;
-      line-height: 36px;
+      font-size: 26px;
+      line-height: 32px;
     }
     .welcome {
-      font-size: 15px;
+      font-size: 14px;
+      line-height: 20px;
     }
     .portrait {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1.1;
-      border-radius: 20px;
+      width: 140px;
+      height: 128px;
+      border-radius: 18px;
     }
     .about {
       gap: 36px;
@@ -497,6 +495,18 @@ const jobs = [
     .post-summary {
       font-size: 15px;
       line-height: 22px;
+    }
+  }
+
+  /* Small phones: a little less photo so the greeting keeps its room. */
+  @media (max-width: 360px) {
+    .portrait {
+      width: 116px;
+      height: 112px;
+    }
+    .hello {
+      font-size: 24px;
+      line-height: 30px;
     }
   }
 </style>

@@ -44,10 +44,10 @@ const photos = ['3', '9', '22', '5', '19', '23', '6', '20', '24'].map((n) => p(`
 // How wide a tile really is at each screen size (4, 3 or 2 columns, minus padding and gaps),
 // so phones get small files and big screens get sharp ones.
 const tileSizes =
-  '(min-width: 1101px) calc((100vw - 84px) / 4), (min-width: 641px) calc((100vw - 72px) / 3), calc((100vw - 32px) / 2)';
+  '(min-width: 1101px) calc((100vw - 84px) / 4), (min-width: 1025px) calc((100vw - 72px) / 3), (min-width: 585px) 276px, calc((100vw - 32px) / 2)';
 const tileWidths = [320, 480, 720, 960, 1280];
 const photoSizes =
-  '(min-width: 901px) calc((100vw - 72px) / 3), (min-width: 641px) calc((100vw - 60px) / 2), (min-width: 521px) calc((100vw - 32px) / 2), calc(100vw - 24px)';
+  '(min-width: 1025px) calc((100vw - 72px) / 3), (min-width: 585px) 560px, calc(100vw - 24px)';
 const photoWidths = [400, 640, 960, 1280, 1600];
 const formats = ['avif'] as const;
 ---
@@ -284,19 +284,16 @@ const formats = ['avif'] as const;
     letter-spacing: -0.025em;
   }
 
+  /* Small laptops: three columns of work. */
   @media (max-width: 1100px) {
     .work {
       column-count: 3;
     }
   }
 
-  @media (max-width: 900px) {
-    .photos {
-      column-count: 2;
-    }
-  }
-
-  @media (max-width: 640px) {
+  /* Phones and tablets: the phone layout, two columns of work and one of photos.
+     On a tablet it is centred at 584px (the 560px column plus the 12px gutters). */
+  @media (max-width: 1024px) {
     .title {
       padding: 16px 16px 0;
       gap: 12px;
@@ -304,6 +301,10 @@ const formats = ['avif'] as const;
     h1 {
       font-size: 40px;
       line-height: 46px;
+    }
+    .work,
+    .photography {
+      width: min(100%, 584px);
     }
     .gallery {
       padding: 0 12px;
@@ -315,6 +316,9 @@ const formats = ['avif'] as const;
     .work {
       column-count: 2;
     }
+    .photos {
+      column-count: 1;
+    }
     .photography {
       gap: 32px;
     }
@@ -325,12 +329,6 @@ const formats = ['avif'] as const;
     .photo-heading h2 {
       font-size: 24px;
       line-height: 30px;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .photos {
-      column-count: 1;
     }
   }
 </style>

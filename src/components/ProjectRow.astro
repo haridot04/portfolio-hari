@@ -40,7 +40,7 @@ const ext = external ? { target: '_blank', rel: 'noopener' } : {};
         alt={alt}
         formats={['avif']} fallbackFormat="webp"
         widths={[480, 720, 1080, 1440]}
-        sizes="(max-width: 760px) calc(100vw - 32px), 720px"
+        sizes="(max-width: 592px) calc(100vw - 48px), (max-width: 1024px) 544px, 720px"
       />
     )}
     {!image && <span class="placeholder">{placeholder}</span>}
@@ -173,7 +173,7 @@ const ext = external ? { target: '_blank', rel: 'noopener' } : {};
     list-style: none;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 1024px) {
     .project {
       gap: 16px;
     }

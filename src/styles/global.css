@@ -180,7 +180,12 @@ h2 {
   border: 0;
 }
 
-@media (max-width: 720px) {
+/* Phones and tablets share the phone layout. On a tablet it sits in a centred
+   560px column with space on both sides, so it looks just like the phone. */
+@media (max-width: 1024px) {
+  :root {
+    --column: 560px;
+  }
   body {
     font-size: 15px;
     line-height: 22px;
