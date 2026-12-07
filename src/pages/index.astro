@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Dither from '../components/Dither.astro';
 import Icon from '../components/Icons.astro';
-import { experiments, writings, links } from '../data/site';
+import { experiments, writings, links, url } from '../data/site';
 import portrait from '../assets/projects/portrait.jpg';
 
 const jobs = [
@@ -104,7 +104,7 @@ const jobs = [
         </div>
       </li>
     </ul>
-    <a class="link read-all" href="/experiments/tools">read all</a>
+    <a class="link read-all" href={url('/experiments/tools')}>read all</a>
   </section>
 
   <section id="writings" class="writings column inset" aria-labelledby="writings-heading">

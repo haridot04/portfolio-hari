@@ -3,11 +3,11 @@ import Base from '../../../layouts/Base.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import ProjectRow from '../../../components/ProjectRow.astro';
 import NextCard from '../../../components/NextCard.astro';
-import { experiments, nextExperiment } from '../../../data/site';
+import { experiments, nextExperiment, url } from '../../../data/site';
 import aiAvatar from '../../../assets/projects/ai-avatar.jpg';
 
 const page = experiments.find((e) => e.slug === 'creatives')!;
-const gallery = '/experiments/creatives/design-video-ai';
+const gallery = url('/experiments/creatives/design-video-ai');
 const avatarVideo = 'https://youtu.be/XVUPj55aumM';
 ---
 

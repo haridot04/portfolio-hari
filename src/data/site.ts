@@ -1,3 +1,7 @@
+/** A path on this site, with the folder it is served from in front
+ *  (on GitHub Pages that is /portfolio-hari/). url('/experiments/tools') → /portfolio-hari/experiments/tools */
+export const url = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+
 // Links used across the site. "#" means the real link is still to come.
 export const links = {
   email: 'mailto:haricareers04@gmail.com',
@@ -27,7 +31,7 @@ export const experiments: Experiment[] = [
     pageDescription: 'Small Mac apps I built to fix little annoyances in my day.',
     scene: 'keyboard',
     nextLabel: 'Tools I built',
-    href: '/experiments/tools',
+    href: url('/experiments/tools'),
   },
   {
     slug: 'creatives',
@@ -37,7 +41,7 @@ export const experiments: Experiment[] = [
     pageDescription: 'Design work, and things I made with AI.',
     scene: 'eye',
     nextLabel: 'Creatives',
-    href: '/experiments/creatives',
+    href: url('/experiments/creatives'),
   },
   {
     slug: 'social',
@@ -47,7 +51,7 @@ export const experiments: Experiment[] = [
     pageDescription: 'What I tried on social, and what I learned.',
     scene: 'phone',
     nextLabel: 'Social media experiments',
-    href: '/experiments/social',
+    href: url('/experiments/social'),
   },
 ];
 

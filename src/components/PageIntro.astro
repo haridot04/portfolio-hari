@@ -1,6 +1,7 @@
 ---
 // The card at the top of each experiment page: back link, title, line, animation.
 import Dither from './Dither.astro';
+import { url } from '../data/site';
 
 interface Props {
   title: string;
@@ -12,7 +13,7 @@ const { title, description, scene } = Astro.props;
 
 <section class="intro">
   <div class="intro-text">
-    <a class="link back" href="/">← back home</a>
+    <a class="link back" href={url('/')}>← back home</a>
     <h1 class="title">{title}</h1>
     <p class="muted desc">{description}</p>
   </div>

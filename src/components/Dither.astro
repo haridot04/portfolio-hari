@@ -1,4 +1,5 @@
 ---
+import { url } from '../data/site';
 // A live dither animation. Shows the still PNG until the scene is running.
 interface Props {
   scene: 'keyboard' | 'eye' | 'phone' | 'dots';
@@ -15,7 +16,7 @@ const { scene, label, class: className } = Astro.props;
   height="576"
   role="img"
   aria-label={label}
-  style={`background-image: url(/thumbs/${scene}.png)`}></canvas>
+  style={`background-image: url(${url(`/thumbs/${scene}.png`)})`}></canvas>
 
 <script>
   import { mountAll } from '../dither/mount.js';

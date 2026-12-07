@@ -1,12 +1,12 @@
 ---
-import { links } from '../data/site';
+import { links, url } from '../data/site';
 ---
 
 <nav class="navbar" aria-label="Main">
   <ul class="pill">
-    <li><a class="link" href="/#about">about</a></li>
-    <li><a class="link" href="/#experiments">experiments</a></li>
-    <li><a class="link" href="/#writings">writings</a></li>
+    <li><a class="link" href={url('/#about')}>about</a></li>
+    <li><a class="link" href={url('/#experiments')}>experiments</a></li>
+    <li><a class="link" href={url('/#writings')}>writings</a></li>
     <li><a class="link" href={links.resume}>resume</a></li>
   </ul>
   <div class="icons">

@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Carousel from '../../../components/Carousel.astro';
 import NextCard from '../../../components/NextCard.astro';
-import { nextExperiment } from '../../../data/site';
+import { nextExperiment, url } from '../../../data/site';
 import aiAvatar from '../../../assets/projects/ai-avatar.jpg';
 
 // Work: in the order the columns are filled (top to bottom, then the next column).
@@ -54,7 +54,7 @@ const formats = ['avif'] as const;
 
 <Base title="Design/Video/AI · Hari" description="Design work, and things I made with AI.">
   <section class="title">
-    <a class="link back" href="/">← back home</a>
+    <a class="link back" href={url('/')}>← back home</a>
     <h1>Design/Video/AI</h1>
     <p class="muted">Design work, and things I made with AI.</p>
   </section>
@@ -67,9 +67,9 @@ const formats = ['avif'] as const;
           {t.kind === 'video' && (
             <video
               data-autoplay
-              data-small={`/videos/${t.name}-480.mp4`}
-              data-large={`/videos/${t.name}.mp4`}
-              poster={`/videos/${t.name}-still.webp`}
+              data-small={url(`/videos/${t.name}-480.mp4`)}
+              data-large={url(`/videos/${t.name}.mp4`)}
+              poster={url(`/videos/${t.name}-still.webp`)}
               width={t.width}
               height={t.height}
               muted

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { url } from '../data/site';
 
 interface Props {
   title: string;
@@ -20,8 +21,8 @@ const { title, description = 'Hari: growth, products and creative things on the 
     <meta name="theme-color" content="#111111" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="preload" href="/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ClearfaceSerial-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('/fonts/Satoshi-Regular.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('/fonts/ClearfaceSerial-Medium.woff2')} as="font" type="font/woff2" crossorigin />
   </head>
   <body id="top">
     <div class="page">
