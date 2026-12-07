@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Published on GitHub Pages at haridot04.github.io/portfolio-hari.
-  // With a custom domain later: set site to it and remove base.
+  // Published on GitHub Pages at the custom domain (see public/CNAME).
   site: 'https://wtfhari.com',
   server: { port: 4330 },
   devToolbar: { enabled: false },

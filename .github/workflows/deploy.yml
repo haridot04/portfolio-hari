@@ -1,5 +1,5 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
-# Live at https://haridot04.github.io/portfolio-hari/
+# Live at https://wtfhari.com/
 name: Deploy to GitHub Pages
 
 on:
