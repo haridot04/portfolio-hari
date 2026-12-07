@@ -47,7 +47,7 @@ const tileSizes =
   '(min-width: 1101px) calc((100vw - 84px) / 4), (min-width: 1025px) calc((100vw - 72px) / 3), (min-width: 585px) 276px, calc((100vw - 32px) / 2)';
 const tileWidths = [320, 480, 720, 960, 1280];
 const photoSizes =
-  '(min-width: 1025px) calc((100vw - 72px) / 3), (min-width: 585px) 560px, calc(100vw - 24px)';
+  '(min-width: 1025px) calc((100vw - 72px) / 3), (min-width: 585px) 276px, calc((100vw - 32px) / 2)';
 const photoWidths = [400, 640, 960, 1280, 1600];
 const formats = ['avif'] as const;
 ---
@@ -291,7 +291,7 @@ const formats = ['avif'] as const;
     }
   }
 
-  /* Phones and tablets: the phone layout, two columns of work and one of photos.
+  /* Phones and tablets: the phone layout, two columns of work and two of photos.
      On a tablet it is centred at 584px (the 560px column plus the 12px gutters). */
   @media (max-width: 1024px) {
     .title {
@@ -316,8 +316,14 @@ const formats = ['avif'] as const;
     .work {
       column-count: 2;
     }
+    /* Photos are all 4:5, so a grid keeps rows of two in reading order. */
     .photos {
-      column-count: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .photos .tile {
+      margin-bottom: 0;
     }
     .photography {
       gap: 32px;
