@@ -15,6 +15,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
 
+    # Never cache, so edits to a scene show up on reload.
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def do_POST(self):
         m = re.fullmatch(r"/save/([a-z0-9-]+\.png)", self.path)
         if not m:

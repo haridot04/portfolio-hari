@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cube sounds</title>
+  <style>
+    body { margin: 0; background: #111; color: #F3F3F3; font-family: "Satoshi", system-ui, sans-serif; }
+    main { width: 560px; margin: 56px auto; display: flex; flex-direction: column; gap: 28px; }
+    canvas { width: 345px; height: 288px; border-radius: 42px; display: block; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    button { background: #242424; color: #F3F3F3; border: 0; border-radius: 22px; padding: 12px 20px; font: inherit; font-size: 15px; cursor: pointer; }
+    button.on { background: #F3F3F3; color: #111; }
+    p { color: #8A8A8A; margin: 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="c" width="690" height="576"></canvas>
+    <p>pick a sound — the cube plays it on every turn.</p>
+    <div class="row" id="btns"></div>
+  </main>
+  <script type="module">
+    import { createDither } from './dither.js';
+    import * as rubik from './scenes/rubik.js';
+    const LABELS = { plastic: 'A · plastic slide', ratchet: 'B · ratchet ticks', wood: 'C · wooden knock', blip: 'D · 8-bit blips', pop: 'E · bubble pops', thunk: 'F · deep thunk', chime: 'G · glass chimes' };
+    const out = document.getElementById('c');
+    const scene = rubik.create(690, 576);
+    const dither = createDither(out, { cell: 5, contrast: 1.1 });
+    const btns = document.getElementById('btns');
+    for (const name of Object.keys(LABELS)) {
+      const b = document.createElement('button');
+      b.textContent = LABELS[name];
+      b.onclick = () => {
+        rubik.setSound(name);
+        rubik.preview(name, 'twist');
+        setTimeout(() => rubik.preview(name, 'click'), 450);
+        btns.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      };
+      btns.append(b);
+    }
+    rubik.setSound('plastic');
+    const start = performance.now();
+    (function loop(now) {
+      scene.draw((now - start) / 1000);
+      dither(scene.canvas);
+      requestAnimationFrame(loop);
+    })(start);
+  </script>
+</body>
+</html>

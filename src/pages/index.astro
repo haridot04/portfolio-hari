@@ -1,10 +1,8 @@
 ---
-import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Dither from '../components/Dither.astro';
 import Icon from '../components/Icons.astro';
 import { experiments, writings, links, url } from '../data/site';
-import portrait from '../assets/projects/portrait.jpg';
 
 const jobs = [
   {
@@ -34,16 +32,9 @@ const jobs = [
       <h1 class="hello keep-case">hi there,<br />i’m <span class="name">Hari.</span></h1>
       <p class="welcome">welcome to my space on the internet</p>
     </div>
-    <Picture
-      class="portrait"
-      src={portrait}
-      alt="Hari, smiling with his eyes closed, chin resting on his hand"
-      formats={['avif']} fallbackFormat="webp"
-      widths={[220, 440, 660]}
-      sizes="(max-width: 1024px) 140px, 220px"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <div class="portrait">
+      <Dither scene="rubik" label="A dithered Rubik’s cube whose layers keep turning" />
+    </div>
   </section>
 
   <section id="about" class="about column inset">
@@ -52,8 +43,8 @@ const jobs = [
       <p>I like being part of creative things built on the Internet.</p>
     </div>
     <p class="body-lg">
-      I quit my corporate career to experiment and build my own things. In the time I felt my interest in
-      growth and marketing kept and I went to back to creating things which I did in my early 20s.
+      i'm a career switcher - coming from consulting/dev background and actively trying to understand how
+      growth/gtm works in this ai era. <a class="read-more" href={url('/about/')}>click to read more.</a>
     </p>
   </section>
 
@@ -176,12 +167,21 @@ const jobs = [
     flex-shrink: 0;
     width: 220px;
     height: 200px;
-    object-fit: cover;
-    object-position: 50% 14%;
+    overflow: hidden;
     border-radius: var(--radius-md);
   }
 
   /* About */
+  .read-more {
+    color: #989898;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .read-more:hover {
+    color: var(--text);
+  }
+
   .about {
     display: flex;
     flex-direction: column;

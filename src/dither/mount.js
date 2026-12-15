@@ -13,6 +13,7 @@ const SCENES = {
   phone: { load: () => import('./scenes/phone.js'), still: 4.47, contrast: 1.1 },
   dots: { load: () => import('./scenes/dots.js'), still: 0.65, contrast: 1.1 },
   compass: { load: () => import('./scenes/compass.js'), still: 1.2, contrast: 1.1 },
+  rubik: { load: () => import('./scenes/rubik.js'), still: 5.5, contrast: 1.1 },
 };
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -65,6 +66,7 @@ async function mount(canvas) {
     },
   };
   canvas.__dither = item;
+  mod.attach?.(canvas);
 
   // Draw the still frame first, so the card is never blank.
   item.draw(settings.still);

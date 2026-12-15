@@ -1,0 +1,91 @@
+---
+// The longer story behind the home page bio ("click to read more").
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+---
+
+<Base title="About me · Hari" description="How Hari went from a camera at 13 to growth and GTM.">
+  <section class="column about-me">
+    <h1>about me</h1>
+    <div class="story">
+      <p>
+        i started using a camera when i was 13 years old: the old sony cybershot (yes, i still have it in working
+        condition). i always loved making things visually, and it came in phases: photos, videos, designs, fashion,
+        objects etc. over time i've improved in some of these, and some i completely dropped.
+      </p>
+      <p>
+        in college i made money from these things, whether it was shooting events and models, freelance designing,
+        making websites or animations (pre-ai era), everything. then i went on to join oracle and did a completely
+        different set of work, from coding, demos and clients to, in the end, helping my teams with ai adoption.
+      </p>
+      <p>
+        in the recent past, tech and the things i loved have come together pretty much every time, and i thought i
+        definitely have something in me to take this very far. this is how i got into growth/gtm.
+      </p>
+    </div>
+    <a class="back" href={url('/')}>← back home</a>
+  </section>
+</Base>
+
+<style>
+  .about-me {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 56px 56px 40px;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: -12px;
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: -0.02em;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    color: #a3a3a3;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 20px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .back:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 1024px) {
+    .about-me {
+      gap: 24px;
+      padding: 32px 24px 20px;
+      border-radius: var(--radius-lg);
+    }
+    h1 {
+      font-size: 30px;
+      line-height: 36px;
+    }
+    .story {
+      gap: 25px;
+      margin-top: -4px;
+      font-size: 16px;
+      line-height: 25px;
+    }
+  }
+</style>
