@@ -8,7 +8,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/harikrishnanru/',
   substack: 'https://sketchpencil.substack.com/',
   x: 'https://x.com/wtfhari',
-  resume: '#', // TODO: add the resume file or link
+  resume: url('/hari-resume.pdf'),
 };
 
 export type Experiment = {
