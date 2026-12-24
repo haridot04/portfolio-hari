@@ -28,7 +28,7 @@ export const experiments: Experiment[] = [
     title: 'Tools I built',
     pageTitle: 'Tools I Built',
     description: 'Apps and tools I built and played with.',
-    pageDescription: 'Small Mac apps I built to fix little annoyances in my day.',
+    pageDescription: 'Small apps I built to fix little annoyances in my day.',
     scene: 'keyboard',
     nextLabel: 'Tools I built',
     href: url('/experiments/tools'),

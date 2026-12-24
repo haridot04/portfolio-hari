@@ -62,17 +62,19 @@ const ext = external ? { target: '_blank', rel: 'noopener' } : {};
       {meta && <span class:list={['meta', { 'keep-case': keepCase }]}>{meta}</span>}
     </div>
     <p class:list={['body-lg', { 'keep-case': keepCase }]}>{description}</p>
-    <ul class="links">
-      {
-        links.map((l) => (
-          <li>
-            <a class="link" href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
-              {l.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      links.length > 0 && (
+        <ul class="links">
+          {links.map((l) => (
+            <li>
+              <a class="link" href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </article>
 

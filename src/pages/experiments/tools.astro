@@ -6,6 +6,7 @@ import NextCard from '../../components/NextCard.astro';
 import { experiments, nextExperiment } from '../../data/site';
 import batteryAlert from '../../assets/projects/battery-alert.png';
 import comma from '../../assets/projects/comma.jpg';
+import nextday from '../../assets/projects/nextday.png';
 
 const page = experiments.find((e) => e.slug === 'tools')!;
 ---
@@ -32,6 +33,16 @@ const page = experiments.find((e) => e.slug === 'tools')!;
       links={[{ label: 'GitHub ↗', href: 'https://github.com/haridot04/comma', external: true }]}
       image={comma}
       alt="comma correcting a sentence in a Mail draft, with the fix shown next to the pointer"
+      height={492}
+    />
+    <ProjectRow
+      index="03"
+      title="nextday"
+      meta="web app"
+      description="Keeps the startups I want to work with in one place, and shows who to write to each day. Claude can draft the letter, but only I can send it."
+      links={[]}
+      image={nextday}
+      alt="nextday showing a draft letter to a startup founder, in typewriter type on a paper background"
       height={492}
     />
   </div>
