@@ -1,0 +1,6 @@
+# Everyone is welcome here, AI assistants included.
+# A plain-text profile of Hari: https://wtfhari.com/agents.md
+User-agent: *
+Allow: /
+
+Sitemap: https://wtfhari.com/sitemap.xml

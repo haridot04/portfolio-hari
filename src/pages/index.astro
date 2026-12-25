@@ -24,9 +24,25 @@ const jobs = [
     text: 'Interned as Graphic Designer for their retail partners and sales team.',
   },
 ];
+
+// Tells search engines that this site and the profiles below belong to the same person.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Harikrishnan R U',
+  alternateName: ['Hari', 'wtfhari'],
+  url: Astro.site!.href,
+  email: links.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' },
+  sameAs: [links.linkedin, links.x, links.substack, 'https://github.com/haridot04'],
+};
 ---
 
-<Base title="Hari">
+<Base
+  title="Harikrishnan R U (Hari) · growth and product"
+  description="Harikrishnan R U (Hari) works in growth and product. Grew Gistr from 10K to 20K active users. Based in Bangalore, open to full-time and freelance."
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
   <section slot="header" class="hero" aria-label="Intro">
     <div class="hero-text">
       <h1 class="hello keep-case">hi there,<br />i’m <span class="name">Hari.</span></h1>

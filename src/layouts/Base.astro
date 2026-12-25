@@ -10,6 +10,8 @@ interface Props {
 }
 
 const { title, description = 'Hari: growth, products and creative things on the internet.' } = Astro.props;
+// The page's one true address. The 404 page has none.
+const canonical = Astro.url.pathname.includes('/404') ? undefined : new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -21,6 +23,11 @@ const { title, description = 'Hari: growth, products and creative things on the 
     <meta name="theme-color" content="#111111" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <!-- For AI assistants: a map of the site, and Hari's full profile as Markdown. -->
+    <link rel="describedby" type="text/plain" href={url('/llms.txt')} />
+    <link rel="related" type="text/markdown" href={url('/agents.md')} title="Hari's profile in Markdown" />
+    <slot name="head" />
     <link rel="preload" href={url('/fonts/Satoshi-Regular.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={url('/fonts/ClearfaceSerial-Medium.woff2')} as="font" type="font/woff2" crossorigin />
     <!-- PostHog analytics (US). The project key is public by design. -->
