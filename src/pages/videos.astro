@@ -12,15 +12,14 @@ type Video =
   | { kind: 'video'; name: string; width: number; height: number; label: string; small?: true }
   | { kind: 'youtube'; id: string; thumb: ImageMetadata; label: string };
 
-// The videos from experiments/creatives/design-video-ai, plus the election song. The first
-// four fill the left column on desktop, and the last two fill the right.
+// Videos from experiments/creatives/design-video-ai, plus the election song. The first four
+// fill the left column on desktop, and the vertical one fills the right.
 const videos: Video[] = [
   { kind: 'video', name: 'bangalore', width: 1920, height: 1080, label: 'Bangalore: we came here with dreams' },
-  { kind: 'video', name: 'kulam', width: 1280, height: 714, label: 'A man standing at the edge of a pond' },
   { kind: 'youtube', id: 'XVUPj55aumM', thumb: aiAvatar, label: 'The Kerala Story 2025, AI avatar video' },
   { kind: 'video', name: 'fleefood', width: 720, height: 306, label: 'Street food being cooked', small: true },
-  { kind: 'video', name: 'output-final', width: 1080, height: 1920, label: 'Vertical video edit' },
   { kind: 'youtube', id: 'eB-T68A4UJk', thumb: electionSong, label: 'Election song 2021-22, GEC Thrissur' },
+  { kind: 'video', name: 'output-final', width: 1080, height: 1920, label: 'Vertical video edit' },
 ];
 
 const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px) / 2), (min-width: 585px) 560px, calc(100vw - 24px)';
