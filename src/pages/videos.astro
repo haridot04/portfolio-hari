@@ -3,29 +3,31 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { url } from '../data/site';
 import aiAvatar from '../assets/projects/ai-avatar.jpg';
+import electionSong from '../assets/projects/election-song.jpg';
 
 type Video =
   | { kind: 'video'; name: string; width: number; height: number; label: string }
-  | { kind: 'youtube'; id: string; label: string };
+  | { kind: 'youtube'; id: string; thumb: ImageMetadata; label: string };
 
-// The videos from experiments/creatives/design-video-ai. The first four fill the left
-// column on desktop, and the vertical one fills the right.
+// The videos from experiments/creatives/design-video-ai, plus the election song. The first
+// four fill the left column on desktop, and the last two fill the right.
 const videos: Video[] = [
   { kind: 'video', name: 'bangalore', width: 768, height: 432, label: 'Bangalore: we came here with dreams' },
   { kind: 'video', name: 'kulam', width: 720, height: 402, label: 'A man standing at the edge of a pond' },
-  { kind: 'youtube', id: 'XVUPj55aumM', label: 'The Kerala Story 2025, AI avatar video' },
+  { kind: 'youtube', id: 'XVUPj55aumM', thumb: aiAvatar, label: 'The Kerala Story 2025, AI avatar video' },
   { kind: 'video', name: 'fleefood', width: 720, height: 306, label: 'Street food being cooked' },
   { kind: 'video', name: 'output-final', width: 720, height: 1280, label: 'Vertical video edit' },
+  { kind: 'youtube', id: 'eB-T68A4UJk', thumb: electionSong, label: 'Election song 2021-22, GEC Thrissur' },
 ];
 
 const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px) / 2), (min-width: 585px) 560px, calc(100vw - 24px)';
 ---
 
-<Base title="Videos · Hari" description="Short videos I made with AI video models.">
+<Base title="Videos · Hari" description="Videos I made.">
   <section class="title">
     <a class="link back" href={url('/')}>← back home</a>
     <h1>Videos</h1>
-    <p class="muted">Short videos I made with AI video models.</p>
+    <p class="muted">Videos I made.</p>
   </section>
 
   <section class="gallery" aria-label="Videos">
@@ -49,7 +51,7 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
             />
           ) : (
             <a class="youtube" href={`https://youtu.be/${v.id}`} target="_blank" rel="noopener" aria-label={`${v.label} (YouTube)`}>
-              <Picture src={aiAvatar} alt="" formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960, 1280]} sizes={sizes} />
+              <Picture src={v.thumb} alt="" formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960, 1280]} sizes={sizes} />
               <span class="play" aria-hidden="true">
                 <svg width="13" height="16" viewBox="0 0 16 20">
                   <path d="M0 0L16 10L0 20Z" fill="#F3F3F3" />
