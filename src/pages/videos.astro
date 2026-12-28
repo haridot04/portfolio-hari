@@ -5,14 +5,16 @@ import { url } from '../data/site';
 import aiAvatar from '../assets/projects/ai-avatar.jpg';
 import electionSong from '../assets/projects/election-song.jpg';
 
+// `full` is a larger copy with sound, public/videos/<name>-full.mp4, for the popup.
+// Without one, the popup plays the tile's file, which has no sound.
 type Video =
-  | { kind: 'video'; name: string; width: number; height: number; label: string }
+  | { kind: 'video'; name: string; width: number; height: number; label: string; full?: { width: number; height: number } }
   | { kind: 'youtube'; id: string; thumb: ImageMetadata; label: string };
 
 // The videos from experiments/creatives/design-video-ai, plus the election song. The first
 // four fill the left column on desktop, and the last two fill the right.
 const videos: Video[] = [
-  { kind: 'video', name: 'bangalore', width: 768, height: 432, label: 'Bangalore: we came here with dreams' },
+  { kind: 'video', name: 'bangalore', width: 768, height: 432, label: 'Bangalore: we came here with dreams', full: { width: 1920, height: 1080 } },
   { kind: 'video', name: 'kulam', width: 720, height: 402, label: 'A man standing at the edge of a pond' },
   { kind: 'youtube', id: 'XVUPj55aumM', thumb: aiAvatar, label: 'The Kerala Story 2025, AI avatar video' },
   { kind: 'video', name: 'fleefood', width: 720, height: 306, label: 'Street food being cooked' },
@@ -35,22 +37,46 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
       videos.map((v) => (
         <div class="tile">
           {v.kind === 'video' ? (
-            // Tiles are large here, so phones get the 720px file too.
-            <video
-              data-autoplay
-              data-small={url(`/videos/${v.name}.mp4`)}
-              data-large={url(`/videos/${v.name}.mp4`)}
-              poster={url(`/videos/${v.name}-still.webp`)}
-              width={v.width}
-              height={v.height}
-              muted
-              loop
-              playsinline
-              preload="none"
-              aria-label={v.label}
-            />
+            <>
+              {/* Tiles are large here, so phones get the 720px file too. */}
+              <video
+                data-autoplay
+                data-small={url(`/videos/${v.name}.mp4`)}
+                data-large={url(`/videos/${v.name}.mp4`)}
+                poster={url(`/videos/${v.name}-still.webp`)}
+                width={v.width}
+                height={v.height}
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+              />
+              <button
+                class="open"
+                type="button"
+                aria-label={`Play ${v.label}`}
+                data-popup
+                data-popup-src={url(`/videos/${v.name}${v.full ? '-full' : ''}.mp4`)}
+                data-popup-poster={url(`/videos/${v.name}-still.webp`)}
+                data-popup-width={v.full?.width ?? v.width}
+                data-popup-height={v.full?.height ?? v.height}
+                data-popup-label={v.label}
+              />
+            </>
           ) : (
-            <a class="youtube" href={`https://youtu.be/${v.id}`} target="_blank" rel="noopener" aria-label={`${v.label} (YouTube)`}>
+            <a
+              class="youtube"
+              href={`https://youtu.be/${v.id}`}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Play ${v.label}`}
+              data-popup
+              data-popup-youtube={v.id}
+              data-popup-width="1280"
+              data-popup-height="720"
+              data-popup-label={v.label}
+            >
               <Picture src={v.thumb} alt="" formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960, 1280]} sizes={sizes} />
               <span class="play" aria-hidden="true">
                 <svg width="13" height="16" viewBox="0 0 16 20">
@@ -63,10 +89,20 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
       ))
     }
   </section>
+
+  <dialog class="popup" data-video-popup>
+    <button class="close" type="button" aria-label="Close" data-close>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 2L14 14M14 2L2 14"></path>
+      </svg>
+    </button>
+    <div class="stage" data-stage></div>
+  </dialog>
 </Base>
 
 <script>
   import '../scripts/autoplay-videos';
+  import '../scripts/video-popup';
 </script>
 
 <style>
@@ -158,6 +194,89 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
 
   .youtube:hover .play {
     transform: scale(1.08);
+  }
+
+  .open {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* The tile clips its edges, so the focus ring sits inside. */
+  .open:focus-visible,
+  .youtube:focus-visible {
+    outline-offset: -4px;
+    border-radius: inherit;
+  }
+
+  .popup {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+  }
+
+  .popup[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .popup::backdrop {
+    background: rgba(10, 10, 10, 0.9);
+  }
+
+  /* As large as the screen allows, with room above for the close button. */
+  .stage {
+    width: min(100vw - 32px, var(--max), (100dvh - 144px) * var(--ratio));
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: #000;
+  }
+
+  .stage :global(video),
+  .stage :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .close:hover {
+    opacity: 0.6;
+  }
+
+  /* The page behind the popup doesn't scroll. */
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
   }
 
   /* Phones and tablets: one column, so each video is as wide as it can be. */
