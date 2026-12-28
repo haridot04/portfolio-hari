@@ -4,6 +4,37 @@ const dialog = document.querySelector<HTMLDialogElement>('dialog[data-video-popu
 const stage = dialog.querySelector<HTMLElement>('[data-stage]')!;
 let paused: HTMLVideoElement[] = [];
 
+// PostHog events: video_opened, and video_closed with how long the popup was open. For files,
+// watched_percent is how much of the video was seen (replays don't count twice). YouTube's
+// player doesn't share that. PostHog only starts on the live site, so nothing is sent locally.
+type PostHog = { capture?: (event: string, props: object, options?: object) => void };
+const capture = (event: string, props: object, options?: object) =>
+  (window as Window & { posthog?: PostHog }).posthog?.capture?.(event, props, options);
+let viewing: { video: string; source: 'file' | 'youtube'; openedAt: number } | null = null;
+
+const trackOpen = (video: string, source: 'file' | 'youtube') => {
+  viewing = { video, source, openedAt: performance.now() };
+  capture('video_opened', { video, source });
+};
+
+const trackClose = (options?: object) => {
+  if (!viewing) return;
+  const { video, source, openedAt } = viewing;
+  viewing = null;
+  const props: Record<string, string | number> = {
+    video,
+    source,
+    seconds_open: Math.round((performance.now() - openedAt) / 1000),
+  };
+  const player = stage.querySelector('video');
+  if (player) {
+    let seen = 0;
+    for (let i = 0; i < player.played.length; i++) seen += player.played.end(i) - player.played.start(i);
+    props.watched_percent = player.duration ? Math.min(100, Math.round((seen / player.duration) * 100)) : 0;
+  }
+  capture('video_closed', props, options);
+};
+
 const openPopup = (tile: HTMLElement) => {
   const { popupSrc, popupYoutube, popupPoster, popupWidth, popupHeight, popupLabel } = tile.dataset;
   const label = popupLabel ?? 'Video';
@@ -17,6 +48,8 @@ const openPopup = (tile: HTMLElement) => {
   // The page behind goes quiet while the popup is open.
   paused = [...document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]')].filter((v) => !v.paused);
   paused.forEach((v) => v.pause());
+
+  trackOpen(label, popupYoutube ? 'youtube' : 'file');
 
   if (popupYoutube) {
     const frame = document.createElement('iframe');
@@ -70,10 +103,14 @@ document.addEventListener(
 );
 
 dialog.addEventListener('close', () => {
+  trackClose();
   stage.querySelector('video')?.pause();
   stage.replaceChildren(); // removes the player, so the sound stops
   paused.forEach((v) => v.play().catch(() => {}));
   paused = [];
 });
+
+// Leaving the page with the popup open counts as closing it.
+window.addEventListener('pagehide', () => trackClose({ send_instantly: true, transport: 'sendBeacon' }));
 
 export {};
