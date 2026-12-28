@@ -1,0 +1,151 @@
+---
+// One page per video, wtfhari.com/video/<number>, so a single video can be shared.
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../data/site';
+import { maxWidth, poster, videos } from '../../data/videos';
+
+export function getStaticPaths() {
+  return videos.map((video) => ({ params: { number: String(video.number) }, props: { video } }));
+}
+const { video: v } = Astro.props;
+
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const address = absolute(url(`/video/${v.number}`));
+const width = v.kind === 'video' ? v.width : 1280;
+const height = v.kind === 'video' ? v.height : 720;
+// JPEG, because some apps don't show WebP or AVIF in link previews.
+const preview = absolute(
+  v.kind === 'video' ? url(`/videos/${v.name}-share.jpg`) : (await getImage({ src: v.thumb, format: 'jpg', width: 1280 })).src,
+);
+---
+
+<Base title={`${v.label} · Hari`} description="A video by Hari.">
+  <Fragment slot="head">
+    <link rel="canonical" href={address} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="wtfhari.com" />
+    <meta property="og:title" content={v.label} />
+    <meta property="og:description" content="A video by Hari." />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:alt" content={v.label} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </Fragment>
+
+  <section class="watch">
+    <a class="link back" href={url('/videos/')}>← all videos</a>
+    <div class="stage" data-video-page={v.label} style={`--ratio: ${width / height}; --max: ${maxWidth(width)}px`}>
+      {v.kind === 'video' ? (
+        <>
+          <video
+            src={url(`/videos/${v.name}-full.mp4`)}
+            poster={url(poster(v))}
+            width={v.width}
+            height={v.height}
+            controls
+            loop
+            playsinline
+            preload="metadata"
+            aria-label={v.label}
+          />
+          <button class="pill sound" type="button" data-sound hidden>Tap for sound</button>
+        </>
+      ) : (
+        <iframe
+          src={`https://www.youtube.com/embed/${v.id}?playsinline=1&rel=0`}
+          title={v.label}
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        />
+      )}
+    </div>
+    <div class="caption">
+      <h1>{v.label}</h1>
+      <button class="pill" type="button" data-share data-share-url={address}>Share link</button>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/video-page';
+  import '../../scripts/share-link';
+</script>
+
+<style>
+  .watch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  .back {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  /* As large as the screen allows, with the title and share button in view below it. */
+  .stage {
+    position: relative;
+    width: min(100%, var(--max), max(100dvh - 344px, 420px) * var(--ratio));
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: #000;
+  }
+
+  .stage video,
+  .stage iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: var(--text-2xl);
+    line-height: 32px;
+    letter-spacing: -0.02em;
+  }
+
+  .pill {
+    height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-transform: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .pill:hover {
+    opacity: 0.6;
+  }
+
+  .sound {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    height: 36px;
+    padding: 0 16px;
+  }
+</style>

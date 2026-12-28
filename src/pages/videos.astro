@@ -2,27 +2,10 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { url } from '../data/site';
-import aiAvatar from '../assets/projects/ai-avatar.jpg';
-import electionSong from '../assets/projects/election-song.jpg';
+import { maxWidth, poster, videos } from '../data/videos';
 
-// Each video has two copies made from Hari's original file: <name>-full.mp4, with sound, for the
-// popup, and <name>-tile.mp4, silent and lighter, for the tile. The street food original is only
-// 720px wide, so its tile uses fleefood.mp4, the copy the creatives gallery uses.
-type Video =
-  | { kind: 'video'; name: string; width: number; height: number; label: string; small?: true }
-  | { kind: 'youtube'; id: string; thumb: ImageMetadata; label: string };
-
-// Some of the videos from experiments/creatives/design-video-ai, plus others. The first three
-// fill the left column on desktop, and the last three fill the right.
-const videos: Video[] = [
-  { kind: 'video', name: 'bangalore', width: 1920, height: 1080, label: 'Bangalore: we came here with dreams' },
-  { kind: 'youtube', id: 'XVUPj55aumM', thumb: aiAvatar, label: 'The Kerala Story 2025, AI avatar video' },
-  { kind: 'video', name: 'output-final', width: 1080, height: 1920, label: 'Things I keep on my shelf and have zero uses' },
-  { kind: 'video', name: 'letsmoveout', width: 1080, height: 1920, label: 'letsmoveout.show: Ammu, are you awake?' },
-  { kind: 'video', name: 'fleefood', width: 720, height: 306, label: 'Street food being cooked', small: true },
-  { kind: 'youtube', id: 'eB-T68A4UJk', thumb: electionSong, label: 'Election song 2021-22, GEC Thrissur' },
-];
-
+// The address to share, wtfhari.com/video/<number>.
+const shareUrl = (number: number) => new URL(url(`/video/${number}`), Astro.site).href;
 const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px) / 2), (min-width: 585px) 560px, calc(100vw - 24px)';
 ---
 
@@ -44,7 +27,7 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
                 data-autoplay
                 data-small={url(`/videos/${v.name}.mp4`)}
                 data-large={url(`/videos/${v.name}${v.small ? '' : '-tile'}.mp4`)}
-                poster={url(`/videos/${v.name}-${v.small ? 'still' : 'poster'}.webp`)}
+                poster={url(poster(v))}
                 width={v.width}
                 height={v.height}
                 muted
@@ -59,9 +42,11 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
                 aria-label={`Play ${v.label}`}
                 data-popup
                 data-popup-src={url(`/videos/${v.name}-full.mp4`)}
-                data-popup-poster={url(`/videos/${v.name}-${v.small ? 'still' : 'poster'}.webp`)}
+                data-popup-poster={url(poster(v))}
                 data-popup-width={v.width}
                 data-popup-height={v.height}
+                data-popup-max={maxWidth(v.width)}
+                data-popup-share={shareUrl(v.number)}
                 data-popup-label={v.label}
               />
             </>
@@ -76,6 +61,8 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
               data-popup-youtube={v.id}
               data-popup-width="1280"
               data-popup-height="720"
+              data-popup-max={maxWidth(1280)}
+              data-popup-share={shareUrl(v.number)}
               data-popup-label={v.label}
             >
               <Picture src={v.thumb} alt="" formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960, 1280]} sizes={sizes} />
@@ -97,6 +84,7 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
         <path d="M2 2L14 14M14 2L2 14"></path>
       </svg>
     </button>
+    <button class="share" type="button" data-share>Share link</button>
     <div class="stage" data-stage></div>
   </dialog>
 </Base>
@@ -104,6 +92,7 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
 <script>
   import '../scripts/autoplay-videos';
   import '../scripts/video-popup';
+  import '../scripts/share-link';
 </script>
 
 <style>
@@ -271,7 +260,25 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
     transition: opacity 0.2s ease;
   }
 
-  .close:hover {
+  .share {
+    position: absolute;
+    top: 16px;
+    right: 72px;
+    height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-transform: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .close:hover,
+  .share:hover {
     opacity: 0.6;
   }
 

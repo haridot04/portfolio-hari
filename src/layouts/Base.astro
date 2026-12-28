@@ -21,6 +21,7 @@ const { title, description = 'Hari: growth, products and creative things on the 
     <meta name="theme-color" content="#111111" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <slot name="head" />
     <link rel="preload" href={url('/fonts/Satoshi-Regular.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={url('/fonts/ClearfaceSerial-Medium.woff2')} as="font" type="font/woff2" crossorigin />
     <!-- PostHog analytics (US). The project key is public by design. -->
