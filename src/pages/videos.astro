@@ -5,20 +5,21 @@ import { url } from '../data/site';
 import aiAvatar from '../assets/projects/ai-avatar.jpg';
 import electionSong from '../assets/projects/election-song.jpg';
 
-// `full` is a larger copy with sound, public/videos/<name>-full.mp4, for the popup.
-// Without one, the popup plays the tile's file, which has no sound.
+// Each video has two copies made from Hari's original file: <name>-full.mp4, with sound, for the
+// popup, and <name>-tile.mp4, silent and lighter, for the tile. The street food original is only
+// 720px wide, so its tile uses fleefood.mp4, the copy the creatives gallery uses.
 type Video =
-  | { kind: 'video'; name: string; width: number; height: number; label: string; full?: { width: number; height: number } }
+  | { kind: 'video'; name: string; width: number; height: number; label: string; small?: true }
   | { kind: 'youtube'; id: string; thumb: ImageMetadata; label: string };
 
 // The videos from experiments/creatives/design-video-ai, plus the election song. The first
 // four fill the left column on desktop, and the last two fill the right.
 const videos: Video[] = [
-  { kind: 'video', name: 'bangalore', width: 768, height: 432, label: 'Bangalore: we came here with dreams', full: { width: 1920, height: 1080 } },
-  { kind: 'video', name: 'kulam', width: 720, height: 402, label: 'A man standing at the edge of a pond', full: { width: 1280, height: 714 } },
+  { kind: 'video', name: 'bangalore', width: 1920, height: 1080, label: 'Bangalore: we came here with dreams' },
+  { kind: 'video', name: 'kulam', width: 1280, height: 714, label: 'A man standing at the edge of a pond' },
   { kind: 'youtube', id: 'XVUPj55aumM', thumb: aiAvatar, label: 'The Kerala Story 2025, AI avatar video' },
-  { kind: 'video', name: 'fleefood', width: 720, height: 306, label: 'Street food being cooked', full: { width: 720, height: 306 } },
-  { kind: 'video', name: 'output-final', width: 720, height: 1280, label: 'Vertical video edit', full: { width: 1080, height: 1920 } },
+  { kind: 'video', name: 'fleefood', width: 720, height: 306, label: 'Street food being cooked', small: true },
+  { kind: 'video', name: 'output-final', width: 1080, height: 1920, label: 'Vertical video edit' },
   { kind: 'youtube', id: 'eB-T68A4UJk', thumb: electionSong, label: 'Election song 2021-22, GEC Thrissur' },
 ];
 
@@ -38,12 +39,12 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
         <div class="tile">
           {v.kind === 'video' ? (
             <>
-              {/* Tiles are large here, so phones get the 720px file too. */}
+              {/* Tiles are large here, so phones get the 720px file, not the 480px one. */}
               <video
                 data-autoplay
                 data-small={url(`/videos/${v.name}.mp4`)}
-                data-large={url(`/videos/${v.name}.mp4`)}
-                poster={url(`/videos/${v.name}-still.webp`)}
+                data-large={url(`/videos/${v.name}${v.small ? '' : '-tile'}.mp4`)}
+                poster={url(`/videos/${v.name}-${v.small ? 'still' : 'poster'}.webp`)}
                 width={v.width}
                 height={v.height}
                 muted
@@ -57,10 +58,10 @@ const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px
                 type="button"
                 aria-label={`Play ${v.label}`}
                 data-popup
-                data-popup-src={url(`/videos/${v.name}${v.full ? '-full' : ''}.mp4`)}
-                data-popup-poster={url(`/videos/${v.name}-still.webp`)}
-                data-popup-width={v.full?.width ?? v.width}
-                data-popup-height={v.full?.height ?? v.height}
+                data-popup-src={url(`/videos/${v.name}-full.mp4`)}
+                data-popup-poster={url(`/videos/${v.name}-${v.small ? 'still' : 'poster'}.webp`)}
+                data-popup-width={v.width}
+                data-popup-height={v.height}
                 data-popup-label={v.label}
               />
             </>
