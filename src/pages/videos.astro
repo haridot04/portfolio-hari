@@ -1,0 +1,177 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+import aiAvatar from '../assets/projects/ai-avatar.jpg';
+
+type Video =
+  | { kind: 'video'; name: string; width: number; height: number; label: string }
+  | { kind: 'youtube'; id: string; label: string };
+
+// The videos from experiments/creatives/design-video-ai. The first four fill the left
+// column on desktop, and the vertical one fills the right.
+const videos: Video[] = [
+  { kind: 'video', name: 'bangalore', width: 768, height: 432, label: 'Bangalore: we came here with dreams' },
+  { kind: 'video', name: 'kulam', width: 720, height: 402, label: 'A man standing at the edge of a pond' },
+  { kind: 'youtube', id: 'XVUPj55aumM', label: 'The Kerala Story 2025, AI avatar video' },
+  { kind: 'video', name: 'fleefood', width: 720, height: 306, label: 'Street food being cooked' },
+  { kind: 'video', name: 'output-final', width: 720, height: 1280, label: 'Vertical video edit' },
+];
+
+const sizes = '(min-width: 1148px) 544px, (min-width: 1025px) calc((100vw - 60px) / 2), (min-width: 585px) 560px, calc(100vw - 24px)';
+---
+
+<Base title="Videos · Hari" description="Short videos I made with AI video models.">
+  <section class="title">
+    <a class="link back" href={url('/')}>← back home</a>
+    <h1>Videos</h1>
+    <p class="muted">Short videos I made with AI video models.</p>
+  </section>
+
+  <section class="gallery" aria-label="Videos">
+    {
+      videos.map((v) => (
+        <div class="tile">
+          {v.kind === 'video' ? (
+            // Tiles are large here, so phones get the 720px file too.
+            <video
+              data-autoplay
+              data-small={url(`/videos/${v.name}.mp4`)}
+              data-large={url(`/videos/${v.name}.mp4`)}
+              poster={url(`/videos/${v.name}-still.webp`)}
+              width={v.width}
+              height={v.height}
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label={v.label}
+            />
+          ) : (
+            <a class="youtube" href={`https://youtu.be/${v.id}`} target="_blank" rel="noopener" aria-label={`${v.label} (YouTube)`}>
+              <Picture src={aiAvatar} alt="" formats={['avif']} fallbackFormat="webp" widths={[480, 720, 960, 1280]} sizes={sizes} />
+              <span class="play" aria-hidden="true">
+                <svg width="13" height="16" viewBox="0 0 16 20">
+                  <path d="M0 0L16 10L0 20Z" fill="#F3F3F3" />
+                </svg>
+              </span>
+            </a>
+          )}
+        </div>
+      ))
+    }
+  </section>
+</Base>
+
+<script>
+  import '../scripts/autoplay-videos';
+</script>
+
+<style>
+  .title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 24px 24px 8px;
+    text-align: center;
+  }
+
+  .back {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: var(--text-display);
+    line-height: 68px;
+    letter-spacing: -0.03em;
+  }
+
+  .title p {
+    line-height: 24px;
+  }
+
+  .gallery {
+    width: min(100%, 1148px);
+    padding: 0 24px;
+    column-count: 2;
+    column-gap: 12px;
+  }
+
+  .tile {
+    position: relative;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: var(--surface);
+    break-inside: avoid;
+  }
+
+  /* A hairline edge, so dark videos still read on the dark page. */
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(243, 243, 243, 0.1);
+    pointer-events: none;
+  }
+
+  .tile :global(img),
+  .tile video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .youtube {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .youtube :global(img) {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .play {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding-left: 4px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.55);
+    transition: transform 0.25s ease;
+  }
+
+  .youtube:hover .play {
+    transform: scale(1.08);
+  }
+
+  /* Phones and tablets: one column, so each video is as wide as it can be. */
+  @media (max-width: 1024px) {
+    .title {
+      padding: 16px 16px 0;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 46px;
+    }
+    .gallery {
+      width: min(100%, 584px);
+      padding: 0 12px;
+      column-count: 1;
+    }
+  }
+</style>
